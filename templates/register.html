@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration Form</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 py-8">
+
+<form
+    action="/save"
+    method="post"
+    enctype="multipart/form-data"
+      class="max-w-5xl mx-auto bg-blue-100 p-8 rounded-xl shadow-lg">
+
+    <h1 class="text-3xl font-bold text-center mb-8">
+        Employee Registration Form
+    </h1>
+
+    <!-- Username & Password -->
+    <div class="flex flex-wrap gap-4 items-center mb-6">
+
+        <div>
+            <label class="font-semibold block mb-1">Username</label>
+            <input type="text"
+                   id="User"
+                   name="username"
+                   placeholder="unique"
+                   required
+                   class="border rounded px-3 py-2">
+        </div>
+
+        <div>
+            <label class="font-semibold block mb-1">Password</label>
+            <input type="password"
+                   id="pass"
+                   name="pass"
+                   placeholder="Eg: Apurva@1234"
+                   minlength="8"
+                   maxlength="12"
+                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,12}$"
+                   required
+                   class="border rounded px-3 py-2">
+        </div>
+
+        <button type="button"
+                onclick="togglePassword()"
+                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mt-6">
+            👁️
+        </button>
+
+    </div>
+
+    <!-- Personal Information -->
+    <h2 class="text-xl font-bold text-blue-600 mb-4">
+        Personal Information
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+
+        <div>
+            <label class="font-semibold block mb-1">First Name</label>
+            <input type="text"
+                   id="fname"
+                   name="fname"
+                   required
+                   class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div>
+            <label class="font-semibold block mb-1">Middle Name</label>
+            <input type="text"
+                   id="mname"
+                   name="mname"
+                   required
+                   class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div>
+            <label class="font-semibold block mb-1">Last Name</label>
+            <input type="text"
+                   id="lname"
+                   name="lname"
+                   required
+                   class="w-full border rounded px-3 py-2">
+        </div>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+
+        <div>
+            <label class="font-semibold block mb-1">DOB</label>
+            <input type="date"
+                   id="bdate"
+                   name="bdate"
+                   required
+                   class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div>
+            <label class="font-semibold block mb-1">Email</label>
+            <input type="email"
+                   name="email"
+                   placeholder="xyz@gmail.com"
+                   required
+                   class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div>
+            <label class="font-semibold block mb-1">Phone Number</label>
+            <input type="tel"
+                   name="number"
+                   maxlength="10"
+                   required
+                   class="w-full border rounded px-3 py-2">
+        </div>
+
+    </div>
+
+    <!-- Gender -->
+    <div class="mb-6">
+        <label class="font-semibold mr-4">Gender :</label>
+
+        <input type="radio" name="gender" value="Male" required>
+        Male
+
+        <input type="radio" name="gender" value="Female" class="ml-4">
+        Female
+
+        <input type="radio" name="gender" value="Other" class="ml-4">
+        Other
+    </div>
+
+    <!-- Local Address -->
+    <h3 class="text-lg font-bold text-blue-600 mb-3">
+        Local Address
+    </h3>
+
+    <div class="grid md:grid-cols-3 gap-4 mb-4">
+
+        <select id="localCountry"
+                class="border rounded px-3 py-2">
+            <option value="">Select Country</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+        </select>
+
+        <select id="localState"
+                class="border rounded px-3 py-2">
+            <option value="">Select State</option>
+            <option value="Maharashtra">Maharashtra</option>
+        </select>
+
+        <select id="localCity"
+                class="border rounded px-3 py-2">
+            <option value="">Select City</option>
+            <option value="Kolhapur">Kolhapur</option>
+        </select>
+
+    </div>
+
+    <textarea id="localAddress"
+              name="local_address"
+              rows="4"
+              class="w-full border rounded px-3 py-2 mb-6"
+              placeholder="Enter Local Address"></textarea>
+
+    <!-- Permanent Address -->
+    <h3 class="text-lg font-bold text-blue-600 mb-3">
+        Permanent Address
+    </h3>
+
+    <div class="mb-4">
+        <input type="checkbox"
+               id="sameAddress"
+               onchange="copyAddress()">
+
+        <label for="sameAddress">
+            Same as Local Address
+        </label>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mb-4">
+
+        <select id="permanentCountry"
+                class="border rounded px-3 py-2">
+            <option value="">Select Country</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+        </select>
+
+        <select id="permanentState"
+                class="border rounded px-3 py-2">
+            <option value="">Select State</option>
+            <option value="Maharashtra">Maharashtra</option>
+        </select>
+
+        <select id="permanentCity"
+                class="border rounded px-3 py-2">
+            <option value="">Select City</option>
+            <option value="Kolhapur">Kolhapur</option>
+        </select>
+
+    </div>
+
+    <textarea id="permanentAddress"
+              name="permanent_address"
+              rows="4"
+              class="w-full border rounded px-3 py-2 mb-6"
+              placeholder="Enter Permanent Address"></textarea>
+
+    <!-- Skills -->
+    <h3 class="text-lg font-bold text-blue-600 mb-3">
+        Skills
+    </h3>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+
+        <label><input type="checkbox" name="skills" value="Python"> Python</label>
+        <label><input type="checkbox" name="skills" value="AI & ML"> AI & ML</label>
+        <label><input type="checkbox" name="skills" value="Full Stack"> Full Stack</label>
+        <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+        <label><input type="checkbox" name="skills" value="Database"> Database</label>
+        <label><input type="checkbox" name="skills" value="Java"> Java</label>
+
+    </div>
+
+    <!-- Document Upload -->
+    <h3 class="text-lg font-bold text-blue-600 mb-3">
+        Document Upload
+    </h3>
+
+    <div class="space-y-4 mb-8">
+
+        <div>
+            <label class="font-semibold block mb-1">
+                Attach Photo
+            </label>
+            <input
+                type="file"
+                name="photo"
+                accept=".jpg,.jpeg,.png"
+                class="w-full border rounded p-2 bg-white"required>
+        </div>
+
+        <div>
+            <label class="font-semibold block mb-1">
+                Attach Resume
+            </label>
+            <input
+                type="file"
+                name="resume"
+                accept=".pdf"
+                class="w-full border rounded p-2 bg-white"required> 
+        </div>
+
+        <div>
+            <label class="font-semibold block mb-1">
+                Attach Video
+            </label>
+            <input type="file"
+                   name="video"
+                   accept=".mp4"
+                   class="w-full border rounded p-2 bg-white" required>
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+     <div class="flex justify-center gap-4">
+
+        <input type="submit"
+               value="Submit"
+               class="bg-blue-600 text-white px-6 py-2 rounded cursor-pointer hover:bg-blue-700">
+
+        <input type="reset"
+               value="Reset"
+               class="bg-red-600 text-white px-6 py-2 rounded cursor-pointer hover:bg-red-700">
+
+    </div>
+
+</form> 
+
+<script>
+let today = new Date();
+let year = today.getFullYear() - 18;
+let month = String(today.getMonth() + 1).padStart(2, '0');
+let day = String(today.getDate()).padStart(2, '0');
+
+document.getElementById("bdate").max =
+`${year}-${month}-${day}`;
+
+function copyAddress() {
+    let checked = document.getElementById("sameAddress").checked;
+
+    document.getElementById("permanentCountry").value =
+    checked ? document.getElementById("localCountry").value : "";
+
+    document.getElementById("permanentState").value =
+    checked ? document.getElementById("localState").value : "";
+
+    document.getElementById("permanentCity").value =
+    checked ? document.getElementById("localCity").value : "";
+
+    document.getElementById("permanentAddress").value =
+    checked ? document.getElementById("localAddress").value : "";
+}
+
+function togglePassword() {
+    let password = document.getElementById("pass");
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+}
+</script>
+
+</body>
+</html>

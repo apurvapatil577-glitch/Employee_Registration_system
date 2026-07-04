@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow">
+
+    <h1 class="text-3xl font-bold text-center mb-6">
+        Edit Employee
+    </h1>
+
+    <form action="/update/{{ employee[0] }}"
+          method="post"
+          enctype="multipart/form-data">
+
+        <!-- Username -->
+        <div class="mb-4">
+            <label class="font-bold">Username</label>
+            <input
+                type="text"
+                name="username"
+                value="{{ employee[1] }}"
+                class="w-full border p-2 rounded"
+                required>
+        </div>
+
+        <!-- First Name -->
+        <div class="mb-4">
+            <label class="font-bold">First Name</label>
+            <input
+                type="text"
+                name="fname"
+                value="{{ employee[3] }}"
+                class="w-full border p-2 rounded"
+                required>
+        </div>
+
+        <!-- Middle Name -->
+        <div class="mb-4">
+            <label class="font-bold">Middle Name</label>
+            <input
+                type="text"
+                name="mname"
+                value="{{ employee[4] }}"
+                class="w-full border p-2 rounded">
+        </div>
+
+        <!-- Last Name -->
+        <div class="mb-4">
+            <label class="font-bold">Last Name</label>
+            <input
+                type="text"
+                name="lname"
+                value="{{ employee[5] }}"
+                class="w-full border p-2 rounded"
+                required>
+        </div>
+
+        <!-- DOB -->
+        <div class="mb-4">
+            <label class="font-bold">Date Of Birth</label>
+            <input
+                type="date"
+                name="bdate"
+                value="{{ employee[6] }}"
+                class="w-full border p-2 rounded"
+                required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+            <label class="font-bold">Email</label>
+            <input
+                type="email"
+                name="email"
+                value="{{ employee[7] }}"
+                class="w-full border p-2 rounded"
+                required>
+        </div>
+
+        <!-- Phone -->
+        <div class="mb-4">
+            <label class="font-bold">Phone</label>
+            <input
+                type="text"
+                name="number"
+                value="{{ employee[8] }}"
+                class="w-full border p-2 rounded"
+                required>
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-4">
+            <label class="font-bold">Gender</label>
+
+            <select
+                name="gender"
+                class="w-full border p-2 rounded">
+
+                <option value="Male"
+                    {% if employee[9] == "Male" %}
+                    selected
+                    {% endif %}>
+                    Male
+                </option>
+
+                <option value="Female"
+                    {% if employee[9] == "Female" %}
+                    selected
+                    {% endif %}>
+                    Female
+                </option>
+
+            </select>
+        </div>
+
+        <!-- Local Address -->
+        <div class="mb-4">
+            <label class="font-bold">Local Address</label>
+
+            <textarea
+                name="local_address"
+                class="w-full border p-2 rounded"
+                rows="3">{{ employee[10] }}</textarea>
+        </div>
+
+        <!-- Permanent Address -->
+        <div class="mb-4">
+            <label class="font-bold">Permanent Address</label>
+
+            <textarea
+                name="permanent_address"
+                class="w-full border p-2 rounded"
+                rows="3">{{ employee[11] }}</textarea>
+        </div>
+
+        <!-- Photo -->
+        <div class="mb-4">
+            <label class="font-bold">Photo</label>
+
+            <input
+                type="file"
+                name="photo"
+                class="w-full border p-2 rounded">
+
+            <p class="text-sm text-gray-500 mt-1">
+                Current: {{ employee[12] }}
+            </p>
+        </div>
+
+        <!-- Resume -->
+        <div class="mb-4">
+            <label class="font-bold">Resume</label>
+
+            <input
+                type="file"
+                name="resume"
+                class="w-full border p-2 rounded">
+
+            <p class="text-sm text-gray-500 mt-1">
+                Current: {{ employee[13] }}
+            </p>
+        </div>
+
+        <!-- Video -->
+        <div class="mb-4">
+            <label class="font-bold">Video</label>
+
+            <input
+                type="file"
+                name="video"
+                class="w-full border p-2 rounded">
+
+            <p class="text-sm text-gray-500 mt-1">
+                Current: {{ employee[14] }}
+            </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="text-center mt-6">
+
+            <button
+                type="submit"
+                class="bg-green-600 text-white px-6 py-2 rounded">
+                Update Employee
+            </button>
+
+            <a href="/employees"
+               class="bg-blue-600 text-white px-6 py-2 rounded ml-2">
+                Back
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

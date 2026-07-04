@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-7xl mx-auto">
+
+    <div class="flex justify-between mb-6">
+
+        <h1 class="text-3xl font-bold">
+            Employees List
+        </h1>
+
+    </div>
+
+    <table class="w-full bg-blue-200 shadow rounded">
+
+        <thead class="bg-gray-200">
+
+            <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Username</th>
+                <th class="p-3">Name</th>
+                <th class="p-3">Email</th>
+                <th class="p-3">Phone</th>
+                <th class="p-3">Gender</th>
+                <th class="p-3">Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for emp in employees %}
+
+            <tr class="border-b">
+
+                <td class="p-3">{{ emp[0] }}</td>
+
+                <td class="p-3">{{ emp[1] }}</td>
+
+                <td class="p-3">
+                    {{ emp[3] }}
+                    {{ emp[4] }}
+                    {{ emp[5] }}
+                </td>
+
+                <td class="p-3">{{ emp[7] }}</td>
+
+                <td class="p-3">{{ emp[8] }}</td>
+
+                <td class="p-3">{{ emp[9] }}</td>
+                <td class="p-3">
+
+    <a href="/employees/{{ emp[0] }}"
+       class="bg-blue-600 text-white px-3 py-1 rounded">
+       View
+    </a>
+
+    <a href="/edit/{{ emp[0] }}"
+       class="bg-yellow-500 text-white px-3 py-1 rounded ml-2">
+       Edit
+    </a>
+
+    <a href="/delete/{{ emp[0] }}"
+       onclick="return confirm('Delete Employee?')"
+       class="bg-red-600 text-white px-3 py-1 rounded ml-2">
+       Delete
+    </a>
+
+</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+
+</div>
+<br>
+
+        <div style="text-align: center;">
+
+            <a href="/register"
+               class="bg-green-600 text-white px-4 py-2 rounded">
+                Add Employee
+            </a>
+
+            <a href="/dashboard"
+               class="bg-blue-600 text-white px-4 py-2 rounded">
+                Back
+            </a>
+
+        </div>
+
+</body>
+</html>

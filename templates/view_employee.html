@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-5xl mx-auto bg-white p-6 rounded-xl shadow">
+
+    <h1 class="text-3xl font-bold text-center mb-6">
+        Employee Details
+    </h1>
+
+    <table class="w-full border border-gray-300">
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Username</th>
+            <td class="p-3">{{ employee[1] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">First Name</th>
+            <td class="p-3">{{ employee[3] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Middle Name</th>
+            <td class="p-3">{{ employee[4] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Last Name</th>
+            <td class="p-3">{{ employee[5] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">DOB</th>
+            <td class="p-3">{{ employee[6] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Email</th>
+            <td class="p-3">{{ employee[7] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Phone</th>
+            <td class="p-3">{{ employee[8] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Gender</th>
+            <td class="p-3">{{ employee[9] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Local Address</th>
+            <td class="p-3">{{ employee[10] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Permanent Address</th>
+            <td class="p-3">{{ employee[11] }}</td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Photo</th>
+            <td class="p-3">
+                <img src="/{{ employee[12] }}"
+                     width="120"
+                     class="rounded border">
+            </td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Resume</th>
+            <td class="p-3">
+                <a href="/{{ employee[13] }}"
+                   target="_blank"
+                   class="text-blue-600 underline">
+                    View Resume
+                </a>
+            </td>
+        </tr>
+
+        <tr class="border">
+            <th class="p-3 bg-gray-200 text-left">Video</th>
+            <td class="p-3">
+                <video width="300" controls>
+                    <source src="/{{ employee[14] }}" type="video/mp4">
+                </video>
+            </td>
+        </tr>
+
+    </table>
+
+    <div class="text-center mt-6">
+        <a href="/employees"
+           class="bg-blue-600 text-white px-5 py-2 rounded">
+            Back
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
